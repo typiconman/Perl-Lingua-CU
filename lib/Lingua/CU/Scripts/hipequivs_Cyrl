@@ -4,7 +4,7 @@ use utf8;
 'a' => chr(0x0430),
 'B' => chr(0x0412),
 'b' => chr(0x0432),
-'E' => chr(0x0045),
+'E' => chr(0x0415),
 'e' => chr(0x0435),
 'K' => chr(0x041A),
 'k' => chr(0x043A),
