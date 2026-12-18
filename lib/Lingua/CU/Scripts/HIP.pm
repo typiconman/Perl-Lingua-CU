@@ -85,9 +85,10 @@ sub convert {
 	
 	study $string;
 	my $what = join("|", map (quotemeta, keys %dictionary));
+	# large-number signs enclose the numeral: <тьма>&{а} -> а followed by the sign
 	foreach my $number (keys %numsigns) {
 		next unless index($string, $number) != -1;
-		s/$number\{(\w+)\}/$1$numsigns{$number}/g;
+		$string =~ s/\Q$number\E\{(\w+)\}/$1$numsigns{$number}/g;
 	}
 
 	$string =~ s/($what)/$dictionary{$1}/g;

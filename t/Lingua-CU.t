@@ -9,7 +9,7 @@ use strict;
 use warnings;
 use utf8;
 
-use Test::More tests => 12;
+use Test::More tests => 15;
 BEGIN { use_ok('Lingua::CU', qw(cyrillicToAscii asciiToCyrillic resolve cu2ru hip2unicode)); use_ok('Lingua::CU::Collate', '1.04'); };
 
 #########################
@@ -45,6 +45,9 @@ is (cu2ru ("ст҃ъ", { noaccents => 1, modernrules => 1 }), "свят", "moder
 diag("modernrules option is honored");
 is (hip2unicode("Твоя` побjьди'тельная десни'ца, бг~олjь'пнw въ крjь'пости просла'вися."), "Твоѧ̀ побѣди́тельнаѧ десни́ца, бг҃олѣ́пнѡ въ крѣ́пости просла́висѧ.", "HIP to Unicode conversion works");
 diag("HIP to Unicode conversion works");
+is (hip2unicode("E'"), "Е́", "HIP Latin E converts to Cyrillic Е");
+is (hip2unicode("<тьма>&{а}"), "а⃝", "HIP large-number signs follow the numeral");
+is (hip2unicode("Іисъ іа"), "Іисъ їа", "Cyrillic І і in HIP input stay Cyrillic");
 
 # test if collation works
 use List::Util 'shuffle';
